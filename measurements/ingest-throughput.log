@@ -1,1 +1,2 @@
 {"workers": 4, "batch": 500, "seconds": 20.1, "readings": 222500, "readings_per_s": 11064}
+{"workers": 4, "batch": 500, "seconds": 20.1, "readings": 211000, "readings_per_s": 10500, "note": "re-run 2026-12-23 after audit fixes, measure stack, HEAD 1dae053"}

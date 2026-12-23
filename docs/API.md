@@ -105,12 +105,12 @@ One of the three sensors (trimmed: `fields` lists units and resolutions):
       "since_last_arrival_s": 0.141,
       "last_on_time_at": "2026-12-23T11:33:05.722236Z",
       "checks": {
-        "silent":  { "condition": "clear", "reason": null, "details": { "since_last_arrival_s": 0.141, "limit_s": 0.5 } },
+        "silent":  { "condition": "clear", "reason": null, "details": { "since_new_value_s": 0.141, "limit_s": 2.0 } },
         "frozen":  { "condition": "clear", "reason": null, "details": { "repeat_count": 1, "repeat_span_s": 0.0 } },
         "delayed": { "condition": "clear", "reason": null, "details": {} }
       },
       "thresholds": {
-        "expected_period_s": 0.05, "silent_after_s": 0.5, "delayed_after_s": 1.0,
+        "expected_period_s": 0.05, "silent_after_s": 2.0, "delayed_after_s": 2.0,
         "delay_clear_s": 1.0, "recovery_hold_s": 1.0,
         "frozen_rule": "roll_deg, pitch_deg, yaw_rate_dps, accel_x_ms2, accel_y_ms2, accel_z_ms2 identical for >= 20 readings spanning >= 0.95 s"
       },

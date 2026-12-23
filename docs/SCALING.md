@@ -7,7 +7,7 @@ Each answer is under 200 words. The inputs are our own measurements
 * **~11,000 readings/s**: the ceiling of one API process with batched multi-row INSERTs.
 * **6.2 KB per WebSocket snapshot**, sent 4 times a second.
 * **~160 MiB RAM** for all three containers.
-* **Silence limits**: 0.5 s for motion, 3 s for GPS and battery.
+* **Silence limits**: 2.0 s for motion, 3 s for GPS and battery.
 
 ## 1. Two hundred boats
 
@@ -26,7 +26,7 @@ What I would change:
   `DROP PARTITION` instead of DELETE and vacuum.
 * **Several stateless ingest workers** behind a queue; detection sharded by boat.
 
-**Retention**: raw readings for 7 days (~0.5 TB). 1-minute aggregates
+**Retention**: raw readings for 7 days (~0.5 TB as narrow rows). 1-minute aggregates
 (min/max/avg/last) for 90 days, hourly aggregates for years. Alerts and audit
 are kept forever. The cost: older history loses detail, and forensic replays
 beyond 7 days need the aggregates.

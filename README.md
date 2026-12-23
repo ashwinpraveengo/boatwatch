@@ -5,13 +5,11 @@ whether each sensor's number can be trusted: **live**, **silent**, **frozen**
 or **late**. It runs entirely on one machine with no internet. RSKD Labs
 take-home task **FS-3**.
 
-**Architecture:** three containers.
-
-* **simulator** (Python asyncio, fixed seed) produces GPS 1/s, battery 1/s and motion 20/s.
-* **api** (FastAPI) stores every reading in **PostgreSQL** with both
-  `recorded_at` and `received_at`, judges each sensor with rule-based checks,
-  keeps alerts and an audit log, and streams state over a WebSocket.
-* The **React console** is built into the API image and served from the same port.
+**Architecture:** a **simulator** (Python asyncio, fixed seed: GPS 1/s,
+battery 1/s, motion 20/s) posts readings to an **API** (FastAPI) that stores
+them in **PostgreSQL** with both `recorded_at` and `received_at`, judges each
+sensor with rule-based checks, keeps alerts and an audit log, and streams
+state over a WebSocket to a **React console** served from the same port.
 
 Design notes: [docs/DESIGN.md](docs/DESIGN.md) · API: [docs/API.md](docs/API.md) · Scaling answers: [docs/SCALING.md](docs/SCALING.md)
 
@@ -63,35 +61,36 @@ Required endpoints: `GET /sensors`, `GET /alerts`, `POST /alerts/{id}/acknowledg
 
 | FAULT | SECONDS UNTIL ALERT | MISSED | FALSE ALERTS IN 10 MIN |
 |---|---|---|---|
-| Sensor silent | motion **0.58**, GPS **2.91**, battery **2.93** | 0 of 15 | 0 |
-| Value frozen | motion **1.08**, GPS **5.87**, battery **70.8** (range 47.9–81.8) | 0 of 13 | 0 |
-| Burst of old readings | **0.17** after the backlog starts arriving (the link drop itself: silent alert after 0.57) | 0 of 5 | 0 |
+| Sensor silent | motion **2.05**, GPS **2.87**, battery **2.87** | 0 of 15 | 0 |
+| Value frozen | motion **1.02**, GPS **5.79**, battery **73.7** (range 70.0–80.8) | 0 of 13 | 0 |
+| Burst of old readings | **0.12** after the link is restored and the backlog starts arriving (the drop itself: first silent alert after 1.92) | 0 of 5 | 0 |
 
-How these were measured:
-
-* **Seconds until alert** is the median time from the simulator applying the
-  fault to the detector's alert `detected_at`. There were 5 trials per row and
-  sensor, and 3 for the battery freeze.
-* **Missed** means no alert within the timeout.
-* **False alerts** come from a real **600-second** run with no faults: 0 silent,
-  0 frozen, 0 delayed, over 13,202 readings (22.0/s).
+* **Seconds until alert**: median from the simulator applying the fault to the
+  alert's `detected_at`; 5 trials per sensor (3 for battery freeze). **Missed**:
+  no alert within the timeout.
+* **False alerts**: a real **600-second** run with no faults, 13,200 readings
+  (exactly 1, 1 and 20 per second). The script rejects a run if a fault was
+  active or the laptop suspended.
+* **An honest poor result:** the first version silenced motion after 0.5 s.
+  On a busy laptop it raised **8 false alerts in 10 minutes**, because the
+  whole host sometimes stalls delivery for up to 1.6 s. The 2.0 s limit comes
+  from 4.4 hours of measured gaps (none above 2.0 s). Those runs are kept in
+  `measurements/before-fix/`.
 * Scripts are in `scripts/`; the raw output is in `measurements/`.
 
-Why the numbers differ:
-
-* **Silent** fires at the sensor's limit: 0.5 s for motion, 3 s for 1 Hz
-  sensors, counted from its last arrival.
-* **Frozen battery is slow on purpose.** SoC legitimately sits still for
-  ~38 s between 0.1 % steps, so the rule waits until the battery's own current
-  says two steps' worth of charge (720 A·s) has flowed.
+* **Silent** fires at the sensor's limit (motion 2.0 s, 1 Hz sensors 3 s),
+  counted from the arrival of its last *new* reading. **Frozen battery is slow
+  on purpose**: SoC legitimately sits still ~38 s between 0.1 % steps, so the
+  rule waits until the battery's own current adds up to two steps (720 A·s).
 
 **Measured on:**
 
-* 13th Gen Intel Core i5-1340P (16 threads), 16 GB RAM (≈4.6 GB free at start).
+* 13th Gen Intel Core i5-1340P (16 threads), 16 GB RAM (≈4.9 GB free at start).
 * Fedora 43 (Linux 7.3), Docker 29.9.3, no container limits.
-* The stack used ~160 MiB RAM and under 5 % CPU at 22 readings/s.
-* One PostgreSQL row costs **416 B** (265 B data + 150 B for three indexes).
-* One API process ingests about **11,000 readings/s**.
+* The stack used **144 MiB** RAM. CPU, as a share of one core: API 12 %,
+  simulator 5 %, database 2 % (averages at 22 readings/s).
+* One PostgreSQL row costs **~417 B** (265 B data + 150 B for three indexes; two runs: 416 and 418).
+* One API process ingests about **10,500–11,000 readings/s**.
 
 ## One decision and what it cost
 
@@ -110,17 +109,12 @@ This makes the alerts honest, but it costs speed and coverage:
 ## Offline
 
 After the first build every image is local, so `docker compose up` needs no
-network. The console loads nothing from outside: assets are bundled, it uses
-system fonts, and a CSP of `default-src 'self'` enforces that.
-
-Verified in three ways:
-
-* The browser test suite fails on any non-local request or console error.
-* `./scripts/offline_check.sh` runs the stack with `--pull never` on a Docker
-  network **with no route out**. DNS and outbound TCP fail, yet all three
-  faults are detected and recover, and the viewer is refused
-  ([log](measurements/offline-check.log)).
-* The **Wi-Fi-off run with the browser** is shown in the walkthrough video.
+network. The console loads nothing from outside (bundled assets, system fonts,
+CSP `default-src 'self'`). The browser tests fail on any non-local request;
+`./scripts/offline_check.sh` runs the stack with `--pull never` on a Docker
+network **with no route out** and passes all three faults and the viewer
+refusal ([log](measurements/offline-check.log)); the **Wi-Fi-off run** is in
+the video.
 
 ## Tests
 
@@ -134,14 +128,15 @@ cd frontend && npm ci && npm test                               # component/unit
 
 ## What still fails / limitations
 
-* One boat and one API process. Detector state is in memory and restored from
-  the database on restart.
-* A frozen battery at 0 A, or a frozen GPS reporting 0 kn, goes undetected (see above).
-* Sensor and server clocks are assumed to agree within 2 s; they share a host here.
-* Tokens cannot be revoked before they expire (8 h), and login has no rate
-  limit. The audit log is append-only for the application, but a database
-  superuser could still alter it.
-* Plain HTTP. Put TLS in front before serving it on a LAN (`BOATWATCH_BIND=0.0.0.0`).
+* One boat, one API process; detector state is in memory (restored from the
+  database on restart).
+* A frozen battery at 0 A, or a frozen GPS reporting 0 kn, goes undetected.
+* Clocks are assumed to agree within 2 s. Limits were tuned on one laptop; a
+  host that stalls delivery for over 2 s (e.g. heavy swapping) raises motion
+  silence.
+* Tokens cannot be revoked before they expire (8 h); login has no rate limit;
+  a database superuser could alter the audit log; plain HTTP (add TLS before
+  serving on a LAN with `BOATWATCH_BIND=0.0.0.0`).
 
 ## AI use
 

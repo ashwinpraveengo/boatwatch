@@ -43,4 +43,4 @@ normal run started at 2026-12-23T16:19:53.322758+00:00 for 600 s (no faults inje
     "motion:healthy": 58
   }
 }
-raw results: /tmp/claude-1000/-home-ashwin-boatwatch/cab13ee3-43eb-49aa-b069-325152f28cfb/scratchpad/final-out/normal-run-2026-12-23T161953.json
+raw results: measurements/normal-run-2026-12-23T161953.json
