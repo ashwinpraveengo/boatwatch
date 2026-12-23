@@ -9,9 +9,20 @@ from app.detection.types import Condition
 from app.sensors import BATTERY, GPS, MOTION, ChargeFreeze, ExactRepeatFreeze
 from tests.helpers import FROZEN_MOTION, at, battery_payload, gps_payload, motion_payload
 
-assert isinstance(MOTION.freeze, ExactRepeatFreeze)
-assert isinstance(GPS.freeze, ExactRepeatFreeze)
-assert isinstance(BATTERY.freeze, ChargeFreeze)
+
+def _repeat_rule(rule: object) -> ExactRepeatFreeze:
+    assert isinstance(rule, ExactRepeatFreeze)
+    return rule
+
+
+def _charge_rule(rule: object) -> ChargeFreeze:
+    assert isinstance(rule, ChargeFreeze)
+    return rule
+
+
+MOTION_RULE = _repeat_rule(MOTION.freeze)
+GPS_RULE = _repeat_rule(GPS.freeze)
+BATTERY_RULE = _charge_rule(BATTERY.freeze)
 
 
 def feed_motion(tracker: ExactRepeatTracker, start_s: float, samples: list[dict[str, float]]) -> float:
@@ -25,14 +36,14 @@ def feed_motion(tracker: ExactRepeatTracker, start_s: float, samples: list[dict[
 class TestMotionFreeze:
     def test_normal_jitter_is_never_frozen(self) -> None:
         rng = random.Random(7)
-        tracker = ExactRepeatTracker(MOTION.freeze, "Motion")
+        tracker = ExactRepeatTracker(MOTION_RULE, "Motion")
         for i in range(20 * 600):  # ten minutes at 20 Hz
             tracker.observe(at(i * 0.05), motion_payload(rng))
             assert tracker.check().condition is not Condition.ACTIVE
         assert tracker.check().condition is Condition.CLEAR
 
     def test_identical_samples_become_frozen_at_exactly_twenty(self) -> None:
-        tracker = ExactRepeatTracker(MOTION.freeze, "Motion")
+        tracker = ExactRepeatTracker(MOTION_RULE, "Motion")
         rng = random.Random(1)
         t = feed_motion(tracker, 0.0, [motion_payload(rng) for _ in range(10)])
         # 19 identical samples (0.90 s span): not yet.
@@ -46,7 +57,7 @@ class TestMotionFreeze:
         assert "identical for 20 consecutive readings" in (check.reason or "")
 
     def test_one_axis_changing_by_one_resolution_step_breaks_the_run(self) -> None:
-        tracker = ExactRepeatTracker(MOTION.freeze, "Motion")
+        tracker = ExactRepeatTracker(MOTION_RULE, "Motion")
         rng = random.Random(2)
         t = feed_motion(tracker, 0.0, [motion_payload(rng) for _ in range(5)])
         nudged = dict(FROZEN_MOTION, accel_z_ms2=FROZEN_MOTION["accel_z_ms2"] + 0.001)
@@ -55,7 +66,7 @@ class TestMotionFreeze:
         assert tracker.check().condition is Condition.CLEAR
 
     def test_recovers_as_soon_as_values_vary(self) -> None:
-        tracker = ExactRepeatTracker(MOTION.freeze, "Motion")
+        tracker = ExactRepeatTracker(MOTION_RULE, "Motion")
         rng = random.Random(3)
         t = feed_motion(tracker, 0.0, [motion_payload(rng) for _ in range(5)])
         t = feed_motion(tracker, t, [FROZEN_MOTION] * 40)
@@ -64,7 +75,7 @@ class TestMotionFreeze:
         assert tracker.check().condition is Condition.CLEAR
 
     def test_frozen_from_the_very_first_sample_is_still_detected(self) -> None:
-        tracker = ExactRepeatTracker(MOTION.freeze, "Motion")
+        tracker = ExactRepeatTracker(MOTION_RULE, "Motion")
         feed_motion(tracker, 0.0, [FROZEN_MOTION] * 5)
         assert tracker.check().condition is Condition.UNKNOWN  # no change seen yet, not long enough
         feed_motion(tracker, 0.25, [FROZEN_MOTION] * 15)
@@ -73,13 +84,13 @@ class TestMotionFreeze:
 
 class TestGpsFreeze:
     def test_moving_boat_never_frozen(self) -> None:
-        tracker = ExactRepeatTracker(GPS.freeze, "GPS")
+        tracker = ExactRepeatTracker(GPS_RULE, "GPS")
         for i in range(600):
             tracker.observe(at(i), gps_payload(i))
             assert tracker.check().condition is not Condition.ACTIVE
 
     def test_fix_repeated_while_reporting_speed_is_frozen_after_five_seconds(self) -> None:
-        tracker = ExactRepeatTracker(GPS.freeze, "GPS")
+        tracker = ExactRepeatTracker(GPS_RULE, "GPS")
         for i in range(10):
             tracker.observe(at(i), gps_payload(i))
         stuck = gps_payload(9)  # the fix last reported at t=9 keeps repeating
@@ -93,7 +104,7 @@ class TestGpsFreeze:
 
     def test_stationary_boat_reporting_zero_speed_is_not_frozen(self) -> None:
         """A receiver that pins its position while stopped is behaving correctly."""
-        tracker = ExactRepeatTracker(GPS.freeze, "GPS")
+        tracker = ExactRepeatTracker(GPS_RULE, "GPS")
         tracker.observe(at(0), gps_payload(0))
         anchored = gps_payload(1, sog_kn=0.0)
         for i in range(1, 120):
@@ -104,7 +115,7 @@ class TestGpsFreeze:
 class TestBatteryFreeze:
     def test_steady_soc_while_idle_is_normal_forever(self) -> None:
         """Idle battery: identical readings for an hour are physically expected."""
-        tracker = ChargeTracker(BATTERY.freeze, "Battery")
+        tracker = ChargeTracker(BATTERY_RULE, "Battery")
         tracker.observe(at(0), battery_payload(80.0, 0.0))
         tracker.observe(at(1), battery_payload(80.1, 0.0))  # one earlier change
         for i in range(2, 3600):
@@ -113,7 +124,7 @@ class TestBatteryFreeze:
 
     def test_soc_steady_between_steps_under_load_is_normal(self) -> None:
         """At 9.6 A a 100 Ah pack needs 37.5 s per 0.1 % step; SoC sits still in between."""
-        tracker = ChargeTracker(BATTERY.freeze, "Battery")
+        tracker = ChargeTracker(BATTERY_RULE, "Battery")
         soc, charge = 87.3, 0.0
         for i in range(600):
             tracker.observe(at(i), battery_payload(round(soc, 1), 9.6))
@@ -124,7 +135,7 @@ class TestBatteryFreeze:
                 soc -= 0.1
 
     def test_soc_stuck_while_drawing_current_is_frozen(self) -> None:
-        tracker = ChargeTracker(BATTERY.freeze, "Battery")
+        tracker = ChargeTracker(BATTERY_RULE, "Battery")
         tracker.observe(at(0), battery_payload(87.4, 9.6))
         tracker.observe(at(1), battery_payload(87.3, 9.6))  # change seen; run starts at t=1
         # Two steps = 720 A*s; at 9.6 A that is 75 s after the run started.
@@ -137,7 +148,7 @@ class TestBatteryFreeze:
         assert check.details["expected_steps"] == pytest.approx(2.0, abs=0.01)
 
     def test_charging_current_counts_too(self) -> None:
-        tracker = ChargeTracker(BATTERY.freeze, "Battery")
+        tracker = ChargeTracker(BATTERY_RULE, "Battery")
         tracker.observe(at(0), battery_payload(50.0, -20.0))
         tracker.observe(at(1), battery_payload(50.1, -20.0))
         for i in range(2, 40):  # 20 A * 38 s = 760 A*s > 720, span 38 s >= 30 s
@@ -145,7 +156,7 @@ class TestBatteryFreeze:
         assert tracker.check().condition is Condition.ACTIVE
 
     def test_minimum_span_protects_against_huge_currents(self) -> None:
-        tracker = ChargeTracker(BATTERY.freeze, "Battery")
+        tracker = ChargeTracker(BATTERY_RULE, "Battery")
         tracker.observe(at(0), battery_payload(50.0, 150.0))
         tracker.observe(at(1), battery_payload(50.1, 150.0))
         for i in range(2, 25):  # 150 A * 23 s = 3450 A*s, but only 23 s
