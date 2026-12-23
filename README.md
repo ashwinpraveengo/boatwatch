@@ -125,8 +125,8 @@ Verified in three ways:
 ## Tests
 
 ```bash
-docker compose -f compose.test.yaml run --rm backend-tests     # unit + integration (own throwaway PostgreSQL)
-docker compose -f compose.test.yaml run --rm simulator-tests
+docker compose -f compose.test.yaml run --rm --build backend-tests     # unit + integration (own throwaway PostgreSQL)
+docker compose -f compose.test.yaml run --rm --build simulator-tests
 docker compose -f compose.test.yaml down
 cd frontend && npm ci && npm test                               # component/unit tests
 ./scripts/e2e.sh                                                # Playwright, isolated stack on :8091 (needs `npx playwright install chromium`)

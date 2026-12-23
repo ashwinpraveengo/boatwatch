@@ -17,6 +17,6 @@ cleanup() { docker compose -p "$PROJECT" down -v --remove-orphans >/dev/null 2>&
 trap cleanup EXIT
 
 echo "Starting isolated stack '$PROJECT' on port $PORT..."
-docker compose -p "$PROJECT" up -d --wait
+docker compose -p "$PROJECT" up -d --wait --build
 cd frontend
 BOATWATCH_URL="http://127.0.0.1:$PORT" E2E_COMPOSE_PROJECT="$PROJECT" npx playwright test "$@"

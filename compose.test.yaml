@@ -1,6 +1,6 @@
 # Isolated test stack (separate project, throwaway in-memory database):
-#   docker compose -f compose.test.yaml run --rm backend-tests
-#   docker compose -f compose.test.yaml run --rm simulator-tests
+#   docker compose -f compose.test.yaml run --rm --build backend-tests
+#   docker compose -f compose.test.yaml run --rm --build simulator-tests
 #   docker compose -f compose.test.yaml down
 # It never touches the demo database volume.
 
