@@ -189,6 +189,9 @@ class AlertManager:
                 existing = await session.get(Alert, alert_id)
                 if existing is None:
                     raise AlertNotFound(alert_id)
+                # Detach it first: leaving the block rolls back, and a rollback
+                # expires every object still attached to the session.
+                session.expunge(existing)
                 raise AlreadyAcknowledged(existing)
             await audit.record(
                 session,

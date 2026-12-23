@@ -54,7 +54,7 @@ class TokenService:
                 self._secret,
                 algorithms=[ALGORITHM],  # never accept "none" or another algorithm
                 issuer=ISSUER,
-                options={"require": ["sub", "exp", "iat", "iss"], "verify_exp": False},
+                options={"require": ["sub", "exp", "iat", "iss"], "verify_exp": False, "verify_iat": False},
             )
             expires_at = datetime.fromtimestamp(claims["exp"], tz=now.tzinfo)
             user_id = int(claims["sub"])
