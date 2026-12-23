@@ -99,9 +99,8 @@ export function LoginPage({ onLogin, notice }: { onLogin: (r: LoginResponse) => 
                     setUsername(d.username);
                     setPassword(d.password);
                   }}
-                  aria-label={`Fill in the ${d.username} demo account`}
                 >
-                  Use
+                  Use<span className="sr-only"> {d.username} account</span>
                 </Button>
               </li>
             ))}

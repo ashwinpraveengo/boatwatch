@@ -47,19 +47,19 @@ export function FaultPanel({ token, role, status, serverNowMs, onCommand }: Prop
     }
   }
 
-  function toggle(fault: "silent" | "frozen", sensor: string, active: boolean) {
-    const key = `${fault}:${sensor}`;
+  function toggle(fault: "silent" | "frozen", sensor: { id: string; name: string }, active: boolean) {
+    const key = `${fault}:${sensor.id}`;
     const action = active ? "stop" : "start";
     return (
       <Button
         variant={active ? "danger" : "outline"}
         disabled={!canControl || busy !== null}
-        onClick={() => send(key, { action, fault, sensor })}
+        onClick={() => send(key, { action, fault, sensor: sensor.id })}
         aria-pressed={active}
-        aria-label={`${active ? "Stop" : "Start"} ${fault} fault on ${sensor}`}
         className="w-full"
       >
         {busy === key ? "…" : active ? `Stop ${fault}` : `Make ${fault}`}
+        <span className="sr-only"> {sensor.name}</span>
       </Button>
     );
   }
@@ -113,8 +113,8 @@ export function FaultPanel({ token, role, status, serverNowMs, onCommand }: Prop
                     </span>
                   )}
                 </th>
-                <td className="py-2 pr-2">{toggle("silent", s.id, Boolean(silentSince))}</td>
-                <td className="py-2">{toggle("frozen", s.id, Boolean(frozenSince))}</td>
+                <td className="py-2 pr-2">{toggle("silent", s, Boolean(silentSince))}</td>
+                <td className="py-2">{toggle("frozen", s, Boolean(frozenSince))}</td>
               </tr>
             );
           })}

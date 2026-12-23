@@ -38,7 +38,7 @@ export function AuditPanel({ token, refreshKey }: { token: string; refreshKey: n
       {error && <p role="alert" className="text-sm text-crit">Could not load audit log: {error}</p>}
       {events && events.length === 0 && <p className="text-sm text-ink-400">Nothing recorded yet.</p>}
       {events && events.length > 0 && (
-        <div className="max-h-80 overflow-auto">
+        <div tabIndex={0} role="region" aria-label="Audit events" className="max-h-80 overflow-auto">
           <table className="w-full text-left text-xs">
             <thead className="text-ink-400">
               <tr>

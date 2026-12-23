@@ -139,7 +139,7 @@ export function AlertsPanel({ token, role, data, error, nowMs, onChanged }: Prop
           {tab === "open" ? "No active faults. Every alert so far has recovered." : "No past alerts yet."}
         </p>
       )}
-      <ul className="max-h-[32rem] space-y-2 overflow-y-auto pr-1">
+      <ul tabIndex={0} aria-label={tab === "open" ? "Active alerts" : "Alert history"} className="max-h-[32rem] space-y-2 overflow-y-auto pr-1">
         {list.map((a) => (
           <AlertRow key={a.id} alert={a} role={role} token={token} nowMs={nowMs} onChanged={onChanged} />
         ))}
