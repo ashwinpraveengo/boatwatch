@@ -179,12 +179,13 @@ MOTION = SensorSpec(
         FieldSpec("accel_y_ms2", "Accel Y", "m/s²", -160.0, 160.0, 0.001),
         FieldSpec("accel_z_ms2", "Accel Z", "m/s²", -160.0, 160.0, 0.001),
     ),
-    # The limits are set by the shared link, not by the 20 Hz rate: readings
-    # travel in 100 ms batches, and under heavy host load (Docker builds next to
-    # the stack) we measured delivery stalls of up to 1.12 s with no sample lost.
-    # 0.5 s / 1.0 s limits turned those stalls into false alerts, so motion uses
-    # 1.5 s (30 periods) for silence and the same 2 s late limit as the others.
-    silent_after_s=1.5,
+    # The limits are set by the shared link, not by the 20 Hz rate. Readings
+    # travel in 100 ms batches; on a busy laptop we measured whole-host delivery
+    # stalls with no sample lost: 240k motion arrivals over 4.4 h had 10 gaps
+    # > 1.0 s, 2 > 1.5 s (max 1.57 s) and none > 2.0 s. 0.5 s gave 7 false
+    # alerts in 10 min under load and 1.5 s still gave 1, so motion is silent
+    # after 2.0 s (40 periods) and uses the same 2 s late limit as the others.
+    silent_after_s=2.0,
     delayed_after_s=2.0,
     delay_clear_s=1.0,
     recovery_hold_s=1.0,

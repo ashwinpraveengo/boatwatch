@@ -1,0 +1,18 @@
+{
+  "what": "Gaps between consecutive motion arrivals (received_at) on the long-running demo stack, all day on the measurement laptop, while builds, test suites, E2E runs and other stacks ran alongside. Readings arriving more than 5 s after recording (link-drop backlog) are excluded; gaps >= 60 s are planned stack restarts.",
+  "why": "Chooses the motion silence limit: a limit below the largest normal gap produces false SILENT alerts.",
+  "result": {
+    "arrivals": 239833,
+    "from": "2026-12-23T11:21:27.998892+00:00",
+    "to": "2026-12-23T15:45:59.981255+00:00",
+    "p99_9_gap_s": 0.103,
+    "p99_99_gap_s": 0.699,
+    "gaps_over_0_5_s": 47,
+    "gaps_over_1_0_s": 11,
+    "gaps_over_1_5_s": 2,
+    "gaps_over_2_0_s": 0,
+    "max_gap_below_60_s": 1.571,
+    "planned_outages_over_60_s": 1
+  },
+  "conclusion": "0.5 s and 1.5 s limits would have fired on this normal data; 2.0 s would not have fired once."
+}

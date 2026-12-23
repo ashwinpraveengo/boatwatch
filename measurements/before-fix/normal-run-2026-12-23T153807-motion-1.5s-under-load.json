@@ -1,0 +1,271 @@
+{
+  "environment": {
+    "os": "Linux-7.3.6-100.fc43.x86_64-x86_64-with-glibc2.42",
+    "python": "3.14.10",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_cpus": 16,
+    "mem_total": "15991596 kB",
+    "mem_available_at_start": "4745220 kB",
+    "docker": "29.9.3",
+    "docker_limits": "none set (containers may use all host CPUs and memory)",
+    "compose_project": "boatwatch-normal"
+  },
+  "window": {
+    "start": "2026-12-23T15:38:07.091482+00:00",
+    "end": "2026-12-23T15:48:07.095987+00:00",
+    "duration_s": 600.0
+  },
+  "faults_injected_during_run": false,
+  "false_alerts_total": 1,
+  "false_alerts_by_type": {
+    "silent": 1,
+    "frozen": 0,
+    "delayed": 0
+  },
+  "false_alerts_by_sensor": {
+    "motion:silent": 1
+  },
+  "false_alerts": [
+    {
+      "id": 1,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No new Motion reading received for 1.5 s (expected every 0.05 s; silent after 1.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 1.5,
+          "since_new_value_s": 1.626
+        },
+        "limit_s": 1.5,
+        "since_new_value_s": 1.514
+      },
+      "detected_at": "2026-12-23T15:39:21.350650Z",
+      "resolved_at": "2026-12-23T15:39:21.663618Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    }
+  ],
+  "readings_received": {
+    "gps": 600,
+    "battery": 600,
+    "motion": 12000
+  },
+  "readings_per_second": {
+    "gps": 1.0,
+    "battery": 1.0,
+    "motion": 20.0
+  },
+  "total_readings_per_second": 22.0,
+  "sampled_states": {
+    "gps:healthy": 58,
+    "battery:healthy": 58,
+    "motion:healthy": 57,
+    "motion:silent": 1
+  },
+  "docker_stats": [
+    {
+      "t": 0.0,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.89%",
+          "mem": "40.64MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "5.05%",
+          "mem": "67.53MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "1.47%",
+          "mem": "28.23MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 62.3,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.24%",
+          "mem": "41.16MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "4.24%",
+          "mem": "68.33MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "0.75%",
+          "mem": "31.01MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 124.5,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.64%",
+          "mem": "41.24MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "4.12%",
+          "mem": "68.65MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "4.70%",
+          "mem": "35.21MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 186.7,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "26.54%",
+          "mem": "41.1MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "8.91%",
+          "mem": "68.86MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "5.10%",
+          "mem": "36.09MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 249.0,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.45%",
+          "mem": "41.01MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "32.85%",
+          "mem": "68.45MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "4.57%",
+          "mem": "36.76MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 311.2,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.83%",
+          "mem": "40.5MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "5.17%",
+          "mem": "69.44MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "4.89%",
+          "mem": "38.04MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 373.4,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.47%",
+          "mem": "40.96MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "14.51%",
+          "mem": "69.13MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "4.88%",
+          "mem": "39.12MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 435.7,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "26.12%",
+          "mem": "41.07MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "4.25%",
+          "mem": "69.07MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "4.66%",
+          "mem": "39.7MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 497.9,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "2.03%",
+          "mem": "41.04MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "3.78%",
+          "mem": "68.65MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "0.74%",
+          "mem": "39.69MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 560.1,
+      "containers": [
+        {
+          "name": "boatwatch-normal-simulator-1",
+          "cpu": "3.32%",
+          "mem": "41.03MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-api-1",
+          "cpu": "36.68%",
+          "mem": "81.02MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-normal-db-1",
+          "cpu": "0.84%",
+          "mem": "40.44MiB / 15.25GiB"
+        }
+      ]
+    }
+  ]
+}
