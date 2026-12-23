@@ -10,6 +10,8 @@
 4. At the end, every alert detected inside the window is a false alert
    (nothing was wrong), reported per sensor and fault type, together with the
    actual duration and the number of readings received.
+5. The run is marked invalid (exit code 2) if a fault was active or the host
+   suspended (server clock and monotonic clock disagree by 5 s or more).
 
 Usage: python3 scripts/normal_run.py [--url http://127.0.0.1:8080] [--seconds 600]
 """
@@ -64,6 +66,11 @@ def main() -> None:
     end = parse_time(last["server_time"])
     end_counts = {s["id"]: s["counters"]["readings"] for s in last["sensors"]}
     duration = (end - start).total_seconds()
+    # If the host suspends, the monotonic clock stops but the server clock does
+    # not: the run then contains a long gap that is not "normal operation".
+    monotonic_s = time.monotonic() - start_mono
+    clock_gap_s = duration - monotonic_s
+    valid = abs(clock_gap_s) < 5.0 and not fault_seen
 
     alerts = [a for a in api.all_alerts() if start <= parse_time(a["detected_at"]) <= end]
     by_type = Counter(a["fault_type"] for a in alerts)
@@ -73,6 +80,12 @@ def main() -> None:
     report = {
         "environment": environment(args.compose_project),
         "window": {"start": start.isoformat(), "end": end.isoformat(), "duration_s": round(duration, 1)},
+        "monotonic_duration_s": round(monotonic_s, 1),
+        "valid": valid,
+        "invalid_reason": None if valid else (
+            f"server clock advanced {clock_gap_s:.0f} s more than the monotonic clock (host suspended?)"
+            if abs(clock_gap_s) >= 5.0 else "a simulated fault was active during the run"
+        ),
         "faults_injected_during_run": fault_seen,
         "false_alerts_total": len(alerts),
         "false_alerts_by_type": {t: by_type.get(t, 0) for t in ("silent", "frozen", "delayed")},
@@ -90,6 +103,9 @@ def main() -> None:
     path.write_text(json.dumps(report, indent=2, default=str))
     print(json.dumps({k: v for k, v in report.items() if k not in ("false_alerts", "docker_stats", "environment")}, indent=2))
     print(f"raw results: {path}")
+    if not valid:
+        print(f"INVALID RUN: {report['invalid_reason']}. Do not report it as a normal run.")
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

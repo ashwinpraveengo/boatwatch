@@ -1,154 +1,154 @@
-silent  motion   trial 1/5: latency 0.573 s, recovered 0.158 s after stop
-silent  motion   trial 2/5: latency 0.579 s, recovered 0.155 s after stop
-silent  motion   trial 3/5: latency 0.563 s, recovered 0.185 s after stop
-silent  motion   trial 4/5: latency 0.597 s, recovered 0.175 s after stop
-silent  motion   trial 5/5: latency 0.582 s, recovered 0.162 s after stop
-silent  gps      trial 1/5: latency 2.971 s, recovered 0.966 s after stop
-silent  gps      trial 2/5: latency 2.939 s, recovered 0.964 s after stop
-silent  gps      trial 3/5: latency 2.908 s, recovered 0.942 s after stop
-silent  gps      trial 4/5: latency 2.878 s, recovered 0.956 s after stop
-silent  gps      trial 5/5: latency 2.805 s, recovered 0.939 s after stop
-silent  battery  trial 1/5: latency 2.78 s, recovered 0.977 s after stop
-silent  battery  trial 2/5: latency 2.936 s, recovered 0.972 s after stop
-silent  battery  trial 3/5: latency 2.937 s, recovered 0.971 s after stop
-silent  battery  trial 4/5: latency 2.927 s, recovered 0.975 s after stop
-silent  battery  trial 5/5: latency 2.829 s, recovered 0.977 s after stop
-frozen  motion   trial 1/5: latency 1.064 s, recovered 0.183 s after stop
-frozen  motion   trial 2/5: latency 1.102 s, recovered 0.175 s after stop
-frozen  motion   trial 3/5: latency 1.094 s, recovered 0.172 s after stop
-frozen  motion   trial 4/5: latency 1.077 s, recovered 0.151 s after stop
-frozen  motion   trial 5/5: latency 1.05 s, recovered 0.174 s after stop
-frozen  gps      trial 1/5: latency 5.866 s, recovered 0.98 s after stop
-frozen  gps      trial 2/5: latency 4.828 s, recovered 0.962 s after stop
-frozen  gps      trial 3/5: latency 5.807 s, recovered 0.979 s after stop
-frozen  gps      trial 4/5: latency 5.939 s, recovered 0.981 s after stop
-frozen  gps      trial 5/5: latency 5.931 s, recovered 0.946 s after stop
-frozen  battery  trial 1/3: latency 47.878 s, recovered 0.944 s after stop
-frozen  battery  trial 2/3: latency 81.8 s, recovered 0.973 s after stop
-frozen  battery  trial 3/3: latency 70.785 s, recovered 0.934 s after stop
-link_drop trial 1/5: silent {'motion': 0.568, 'gps': 2.869, 'battery': 2.869}, backlog 222, delayed alert 0.163 s after restore
-link_drop trial 2/5: silent {'motion': 0.569, 'gps': 2.569, 'battery': 2.569}, backlog 222, delayed alert 0.164 s after restore
-link_drop trial 3/5: silent {'motion': 0.58, 'gps': 2.28, 'battery': 2.28}, backlog 222, delayed alert 0.176 s after restore
-link_drop trial 4/5: silent {'motion': 0.571, 'gps': 2.97, 'battery': 2.97}, backlog 222, delayed alert 0.167 s after restore
-link_drop trial 5/5: silent {'motion': 0.575, 'gps': 2.675, 'battery': 2.675}, backlog 222, delayed alert 0.17 s after restore
+silent  motion   trial 1/5: latency 2.051 s, recovered 0.064 s after stop
+silent  motion   trial 2/5: latency 2.056 s, recovered 0.071 s after stop
+silent  motion   trial 3/5: latency 1.974 s, recovered 0.028 s after stop
+silent  motion   trial 4/5: latency 2.023 s, recovered 0.189 s after stop
+silent  motion   trial 5/5: latency 2.055 s, recovered 0.067 s after stop
+silent  gps      trial 1/5: latency 2.339 s, recovered 0.948 s after stop
+silent  gps      trial 2/5: latency 2.927 s, recovered 0.961 s after stop
+silent  gps      trial 3/5: latency 2.811 s, recovered 0.987 s after stop
+silent  gps      trial 4/5: latency 2.87 s, recovered 0.983 s after stop
+silent  gps      trial 5/5: latency 2.944 s, recovered 0.969 s after stop
+silent  battery  trial 1/5: latency 2.937 s, recovered 0.953 s after stop
+silent  battery  trial 2/5: latency 2.8 s, recovered 0.948 s after stop
+silent  battery  trial 3/5: latency 2.874 s, recovered 0.943 s after stop
+silent  battery  trial 4/5: latency 2.915 s, recovered 0.962 s after stop
+silent  battery  trial 5/5: latency 2.819 s, recovered 0.94 s after stop
+frozen  motion   trial 1/5: latency 0.994 s, recovered 0.042 s after stop
+frozen  motion   trial 2/5: latency 0.926 s, recovered 0.067 s after stop
+frozen  motion   trial 3/5: latency 1.042 s, recovered 0.074 s after stop
+frozen  motion   trial 4/5: latency 1.058 s, recovered 0.038 s after stop
+frozen  motion   trial 5/5: latency 1.017 s, recovered 0.075 s after stop
+frozen  gps      trial 1/5: latency 4.968 s, recovered 0.934 s after stop
+frozen  gps      trial 2/5: latency 5.788 s, recovered 0.983 s after stop
+frozen  gps      trial 3/5: latency 5.834 s, recovered 0.939 s after stop
+frozen  gps      trial 4/5: latency 5.899 s, recovered 0.882 s after stop
+frozen  gps      trial 5/5: latency 5.035 s, recovered 0.877 s after stop
+frozen  battery  trial 1/3: latency 70.025 s, recovered 0.953 s after stop
+frozen  battery  trial 2/3: latency 73.677 s, recovered 0.965 s after stop
+frozen  battery  trial 3/3: latency 80.823 s, recovered 0.941 s after stop
+link_drop trial 1/5: silent {'motion': 1.984, 'gps': 2.885, 'battery': 2.885}, backlog 222, delayed alert 0.177 s after restore
+link_drop trial 2/5: silent {'motion': 1.925, 'gps': 2.524, 'battery': 2.524}, backlog 222, delayed alert 0.12 s after restore
+link_drop trial 3/5: silent {'motion': 1.924, 'gps': 2.224, 'battery': 2.224}, backlog 222, delayed alert 0.119 s after restore
+link_drop trial 4/5: silent {'motion': 1.923, 'gps': 2.924, 'battery': 2.924}, backlog 224, delayed alert 0.116 s after restore
+link_drop trial 5/5: silent {'motion': 1.922, 'gps': 2.622, 'battery': 2.622}, backlog 222, delayed alert 0.116 s after restore
 {
   "silent:motion": {
     "latency_s": {
       "n": 5,
-      "median": 0.579,
-      "min": 0.563,
-      "max": 0.597
+      "median": 2.051,
+      "min": 1.974,
+      "max": 2.056
     },
     "missed": 0,
     "trials": 5,
     "stop_to_recovered_s": {
       "n": 5,
-      "median": 0.162,
-      "min": 0.155,
-      "max": 0.185
+      "median": 0.067,
+      "min": 0.028,
+      "max": 0.189
     }
   },
   "silent:gps": {
     "latency_s": {
       "n": 5,
-      "median": 2.908,
-      "min": 2.805,
-      "max": 2.971
+      "median": 2.87,
+      "min": 2.339,
+      "max": 2.944
     },
     "missed": 0,
     "trials": 5,
     "stop_to_recovered_s": {
       "n": 5,
-      "median": 0.956,
-      "min": 0.939,
-      "max": 0.966
+      "median": 0.969,
+      "min": 0.948,
+      "max": 0.987
     }
   },
   "silent:battery": {
     "latency_s": {
       "n": 5,
-      "median": 2.927,
-      "min": 2.78,
+      "median": 2.874,
+      "min": 2.8,
       "max": 2.937
     },
     "missed": 0,
     "trials": 5,
     "stop_to_recovered_s": {
       "n": 5,
-      "median": 0.975,
-      "min": 0.971,
-      "max": 0.977
+      "median": 0.948,
+      "min": 0.94,
+      "max": 0.962
     }
   },
   "frozen:motion": {
     "latency_s": {
       "n": 5,
-      "median": 1.077,
-      "min": 1.05,
-      "max": 1.102
+      "median": 1.017,
+      "min": 0.926,
+      "max": 1.058
     },
     "missed": 0,
     "trials": 5,
     "stop_to_recovered_s": {
       "n": 5,
-      "median": 0.174,
-      "min": 0.151,
-      "max": 0.183
+      "median": 0.067,
+      "min": 0.038,
+      "max": 0.075
     }
   },
   "frozen:gps": {
     "latency_s": {
       "n": 5,
-      "median": 5.866,
-      "min": 4.828,
-      "max": 5.939
+      "median": 5.788,
+      "min": 4.968,
+      "max": 5.899
     },
     "missed": 0,
     "trials": 5,
     "stop_to_recovered_s": {
       "n": 5,
-      "median": 0.979,
-      "min": 0.946,
-      "max": 0.981
+      "median": 0.934,
+      "min": 0.877,
+      "max": 0.983
     }
   },
   "frozen:battery": {
     "latency_s": {
       "n": 3,
-      "median": 70.785,
-      "min": 47.878,
-      "max": 81.8
+      "median": 73.677,
+      "min": 70.025,
+      "max": 80.823
     },
     "missed": 0,
     "trials": 3,
     "stop_to_recovered_s": {
       "n": 3,
-      "median": 0.944,
-      "min": 0.934,
-      "max": 0.973
+      "median": 0.953,
+      "min": 0.941,
+      "max": 0.965
     }
   },
   "link_drop": {
     "trials": 5,
     "first_silent_alert_s": {
       "n": 5,
-      "median": 0.571,
-      "min": 0.568,
-      "max": 0.58
+      "median": 1.924,
+      "min": 1.922,
+      "max": 1.984
     },
     "restore_to_delayed_alert_s": {
       "n": 5,
-      "median": 0.167,
-      "min": 0.163,
-      "max": 0.176
+      "median": 0.119,
+      "min": 0.116,
+      "max": 0.177
     },
     "missed": 0,
     "backlog_readings": {
       "n": 5,
       "median": 222,
       "min": 222,
-      "max": 222
+      "max": 224
     }
   }
 }
-raw results: ../measurements/detection-2026-12-23T114508.json
+raw results: ../final-out/detection-2026-12-23T154917.json

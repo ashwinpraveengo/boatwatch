@@ -1,4 +1,4 @@
-normal run started at 2026-12-23T11:35:08.237786+00:00 for 600 s (no faults injected)
+normal run started at 2026-12-23T16:19:53.322758+00:00 for 600 s (no faults injected)
       0 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
      62 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
     124 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
@@ -11,10 +11,13 @@ normal run started at 2026-12-23T11:35:08.237786+00:00 for 600 s (no faults inje
     559 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
 {
   "window": {
-    "start": "2026-12-23T11:35:08.237786+00:00",
-    "end": "2026-12-23T11:45:08.241187+00:00",
+    "start": "2026-12-23T16:19:53.322758+00:00",
+    "end": "2026-12-23T16:29:53.325983+00:00",
     "duration_s": 600.0
   },
+  "monotonic_duration_s": 600.0,
+  "valid": true,
+  "invalid_reason": null,
   "faults_injected_during_run": false,
   "false_alerts_total": 0,
   "false_alerts_by_type": {
@@ -26,7 +29,7 @@ normal run started at 2026-12-23T11:35:08.237786+00:00 for 600 s (no faults inje
   "readings_received": {
     "gps": 600,
     "battery": 600,
-    "motion": 12002
+    "motion": 12000
   },
   "readings_per_second": {
     "gps": 1.0,
@@ -40,4 +43,4 @@ normal run started at 2026-12-23T11:35:08.237786+00:00 for 600 s (no faults inje
     "motion:healthy": 58
   }
 }
-raw results: ../measurements/normal-run-2026-12-23T113508.json
+raw results: /tmp/claude-1000/-home-ashwin-boatwatch/cab13ee3-43eb-49aa-b069-325152f28cfb/scratchpad/final-out/normal-run-2026-12-23T161953.json
