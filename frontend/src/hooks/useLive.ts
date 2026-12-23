@@ -64,7 +64,12 @@ export function useLive(token: string | null, onAuthFailure: () => void): LiveCo
     const connect = () => {
       if (disposed) return;
       ws = new WebSocket(liveUrl());
-      ws.onopen = () => ws?.send(JSON.stringify({ type: "auth", token }));
+      ws.onopen = () => {
+        // Restart the stall clock: the previous connection's last message is
+        // old, and the watchdog must not kill this socket before "hello".
+        lastMessage = performance.now();
+        ws?.send(JSON.stringify({ type: "auth", token }));
+      };
       ws.onmessage = (event: MessageEvent<string>) => {
         lastMessage = performance.now();
         let message: { type?: string };
