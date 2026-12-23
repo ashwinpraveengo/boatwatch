@@ -1,0 +1,32 @@
+{
+  "what": "Delivery jitter during the 600 s normal run of 2026-12-23 15:21:24-15:31:24 UTC, measured from the stored readings (received_at gaps and received_at - recorded_at).",
+  "conditions": "Old limits (motion silent 0.5 s, late 1.0 s). Other heavy work ran on the same laptop during the run: Docker image builds, a second BoatWatch stack, pytest containers, Playwright screenshots, an API container restart.",
+  "result": "8 false alerts (7 motion silent, 1 motion delayed). Recorded timestamps had no gaps (every 50 ms motion sample was taken); only delivery stalled.",
+  "query": "see learning/22 or re-run: lag(received_at) over (partition by sensor_id order by received_at)",
+  "per_sensor": [
+    {
+      "sensor_id": "battery",
+      "readings": 601,
+      "max_arrival_gap_s": 1.816,
+      "p999_arrival_gap_s": 1.431,
+      "max_transport_delay_s": 0.82,
+      "p999_transport_delay_s": 0.458
+    },
+    {
+      "sensor_id": "gps",
+      "readings": 601,
+      "max_arrival_gap_s": 1.816,
+      "p999_arrival_gap_s": 1.431,
+      "max_transport_delay_s": 0.82,
+      "p999_transport_delay_s": 0.458
+    },
+    {
+      "sensor_id": "motion",
+      "readings": 12020,
+      "max_arrival_gap_s": 1.118,
+      "p999_arrival_gap_s": 0.412,
+      "max_transport_delay_s": 1.104,
+      "p999_transport_delay_s": 0.774
+    }
+  ]
+}

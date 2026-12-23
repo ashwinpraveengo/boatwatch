@@ -1,0 +1,429 @@
+{
+  "environment": {
+    "os": "Linux-7.3.6-100.fc43.x86_64-x86_64-with-glibc2.42",
+    "python": "3.14.10",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_cpus": 16,
+    "mem_total": "15991596 kB",
+    "mem_available_at_start": "4850488 kB",
+    "docker": "29.9.3",
+    "docker_limits": "none set (containers may use all host CPUs and memory)",
+    "compose_project": "boatwatch-audit"
+  },
+  "window": {
+    "start": "2026-12-23T15:21:24.705178+00:00",
+    "end": "2026-12-23T15:31:24.711436+00:00",
+    "duration_s": 600.0
+  },
+  "faults_injected_during_run": false,
+  "false_alerts_total": 8,
+  "false_alerts_by_type": {
+    "silent": 7,
+    "frozen": 0,
+    "delayed": 1
+  },
+  "false_alerts_by_sensor": {
+    "motion:silent": 7,
+    "motion:delayed": 1
+  },
+  "false_alerts": [
+    {
+      "id": 8,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.6 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 0.671
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.581
+      },
+      "detected_at": "2026-12-23T15:30:21.631748Z",
+      "resolved_at": "2026-12-23T15:30:23.754698Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 7,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.6 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 0.58
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.57
+      },
+      "detected_at": "2026-12-23T15:30:12.622564Z",
+      "resolved_at": "2026-12-23T15:30:12.831329Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 6,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.5 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 0.872
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.512
+      },
+      "detected_at": "2026-12-23T15:29:57.164039Z",
+      "resolved_at": "2026-12-23T15:29:57.722304Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 5,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.5 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 0.712
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.531
+      },
+      "detected_at": "2026-12-23T15:29:41.281685Z",
+      "resolved_at": "2026-12-23T15:29:41.663184Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 4,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.5 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 0.931
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.518
+      },
+      "detected_at": "2026-12-23T15:29:10.068477Z",
+      "resolved_at": "2026-12-23T15:29:10.681363Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 3,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.6 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 1.274
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.581
+      },
+      "detected_at": "2026-12-23T15:21:50.432778Z",
+      "resolved_at": "2026-12-23T15:21:51.368786Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 2,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "delayed",
+      "severity": "warning",
+      "message": "3 Motion reading(s) arrived late, up to 1.1 s after they were recorded (limit 1 s). Old readings are kept as history and never shown as the live value.",
+      "details": {
+        "final": {
+          "limit_s": 1.0,
+          "max_delay_s": 1.104,
+          "late_readings": 3,
+          "oldest_recorded_at": "2026-12-23T15:21:25.849039+00:00"
+        },
+        "limit_s": 1.0,
+        "max_delay_s": 1.104,
+        "late_readings": 3,
+        "oldest_recorded_at": "2026-12-23T15:21:25.849039+00:00"
+      },
+      "detected_at": "2026-12-23T15:21:27.519727Z",
+      "resolved_at": "2026-12-23T15:21:28.019245Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    },
+    {
+      "id": 1,
+      "sensor_id": "motion",
+      "sensor_name": "Motion",
+      "fault_type": "silent",
+      "severity": "critical",
+      "message": "No Motion reading received for 0.5 s (expected every 0.05 s; silent after 0.5 s).",
+      "details": {
+        "final": {
+          "limit_s": 0.5,
+          "since_last_arrival_s": 1.584
+        },
+        "limit_s": 0.5,
+        "since_last_arrival_s": 0.509
+      },
+      "detected_at": "2026-12-23T15:21:25.660006Z",
+      "resolved_at": "2026-12-23T15:21:27.519727Z",
+      "fault_active": false,
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "acknowledged_by": null
+    }
+  ],
+  "readings_received": {
+    "gps": 600,
+    "battery": 600,
+    "motion": 12002
+  },
+  "readings_per_second": {
+    "gps": 1.0,
+    "battery": 1.0,
+    "motion": 20.0
+  },
+  "total_readings_per_second": 22.0,
+  "sampled_states": {
+    "gps:healthy": 58,
+    "battery:healthy": 58,
+    "motion:healthy": 58
+  },
+  "docker_stats": [
+    {
+      "t": 0.0,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "0.81%",
+          "mem": "40.29MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "7.35%",
+          "mem": "68.61MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "4.46%",
+          "mem": "29.86MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 62.2,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "21.15%",
+          "mem": "52.72MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "45.08%",
+          "mem": "81.41MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "5.80%",
+          "mem": "34.32MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 124.5,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "3.07%",
+          "mem": "43.41MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "4.98%",
+          "mem": "69.75MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "0.87%",
+          "mem": "35.33MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 186.7,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "2.60%",
+          "mem": "42.91MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "4.97%",
+          "mem": "69.67MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "3.22%",
+          "mem": "34.99MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 249.0,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "2.47%",
+          "mem": "42.65MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "30.27%",
+          "mem": "68.71MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "4.78%",
+          "mem": "35.64MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 311.2,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "30.69%",
+          "mem": "43.56MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "17.85%",
+          "mem": "78.89MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "0.89%",
+          "mem": "36.5MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 373.4,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "2.25%",
+          "mem": "43.18MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "4.34%",
+          "mem": "69.84MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "0.70%",
+          "mem": "37.2MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 435.7,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "3.63%",
+          "mem": "43.67MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "40.85%",
+          "mem": "69.62MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "0.74%",
+          "mem": "37.2MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 497.9,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "2.75%",
+          "mem": "42.67MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "5.21%",
+          "mem": "69.91MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "0.92%",
+          "mem": "38.5MiB / 15.25GiB"
+        }
+      ]
+    },
+    {
+      "t": 561.4,
+      "containers": [
+        {
+          "name": "boatwatch-audit-simulator-1",
+          "cpu": "2.66%",
+          "mem": "42.92MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-api-1",
+          "cpu": "4.11%",
+          "mem": "69.19MiB / 15.25GiB"
+        },
+        {
+          "name": "boatwatch-audit-db-1",
+          "cpu": "1.03%",
+          "mem": "39.31MiB / 15.25GiB"
+        }
+      ]
+    }
+  ]
+}

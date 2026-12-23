@@ -13,6 +13,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.clock import ManualClock
+from app.sensors import MOTION
 from tests.helpers import motion_payload
 from tests.integration.conftest import Api, FakeSimulator, start_api
 
@@ -63,7 +64,7 @@ async def make_silent_alert(api: Api) -> int:
     await send_motion(api, 0, 10)
     await api.runtime.tick()
     assert (await alerts(api))["open"] == []
-    api.clock.advance(0.6)  # > 0.5 s without a motion reading
+    api.clock.advance(MOTION.silent_after_s + 0.1)  # past the motion silence limit
     await api.runtime.tick()
     data = await alerts(api)
     assert [a["fault_type"] for a in data["open"]] == ["silent"]
@@ -99,7 +100,7 @@ class TestLifecycle:
         assert datetime.fromisoformat(data["past"][0]["resolved_at"]) == recovered_at
 
         # The same fault again is a new incident.
-        api.clock.advance(1.0)
+        api.clock.advance(MOTION.silent_after_s + 0.1)
         await api.runtime.tick()
         assert (await alerts(api))["open"][0]["id"] != alert_id
 

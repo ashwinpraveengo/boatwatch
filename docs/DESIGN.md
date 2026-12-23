@@ -93,8 +93,8 @@ where the numbers live; `GET /sensors` reports them too).
 
 | | GPS (1 Hz) | Battery (1 Hz) | Motion (20 Hz) |
 |---|---|---|---|
-| **Silent** when no reading has arrived for | 3.0 s (3 periods) | 3.0 s | 0.5 s (10 periods) |
-| **Late** reading when `received_at − recorded_at` > | 2.0 s | 2.0 s | 1.0 s |
+| **Silent** when no new reading has arrived for | 3.0 s (3 periods) | 3.0 s | 1.5 s (30 periods) |
+| **Late** reading when `received_at − recorded_at` > | 2.0 s | 2.0 s | 2.0 s |
 | **Delayed** clears after no late arrival for | 3.0 s | 3.0 s | 1.0 s |
 | **Frozen** when | lat/lon bit-identical for ≥ 6 fixes spanning ≥ 5 s **while** reporting ≥ 0.5 kn | SoC unchanged while the battery's own current adds up to ≥ 2 SoC steps of charge (720 A·s) **and** ≥ 30 s | all 6 axes bit-identical for ≥ 20 samples (0.95 s) |
 | Alert closes after the fault is clear for | 3.0 s | 3.0 s | 1.0 s |
@@ -102,12 +102,20 @@ where the numbers live; `GET /sensors` reports them too).
 ### Why these numbers
 
 * **Silence** is measured on the server clock (`received_at`), so it works
-  even if the sensor clock is wrong. The watchdog evaluates every 100 ms, so
-  silence is detected even when no message arrives at all. Motion at 20 Hz
-  with 100 ms batching normally arrives every ~100 ms; 0.5 s is five missed
-  batches. 1 Hz sensors get 3 s: two missed readings are tolerated, three are not.
-* **Late data** thresholds are well above normal transport delay (≤ ~0.1 s,
-  dominated by the 100 ms batch interval) and well below a link outage.
+  even if the sensor clock is wrong, and only counts readings that became the
+  live value: a backlog of old readings proves the link works, not that the
+  sensor is alive. The watchdog evaluates every 100 ms, so silence is detected
+  even when no message arrives at all. 1 Hz sensors get 3 s: two missed
+  readings are tolerated, three are not.
+* **Motion's limits come from the link, not from its 20 Hz rate.** Readings
+  travel in 100 ms batches. Under heavy host load (Docker builds running next to
+  the stack) we measured delivery stalls of up to 1.12 s with no sample lost
+  (`measurements/before-fix/`). The original 0.5 s silence / 1.0 s
+  late limits turned those stalls into 8 false alerts in 10 minutes, so motion
+  now uses 1.5 s (30 periods) and the same 2 s late limit as the other sensors.
+  Cost: motion silence is reported ~1 s later.
+* **Late data** thresholds sit above the worst delivery delay we measured
+  under load (1.1 s) and well below a link outage.
 * **Freeze rules compare raw stored values**, never display-rounded ones.
   The console shows values at the sensor's own resolution, so it never hides a
   change the detector can see.

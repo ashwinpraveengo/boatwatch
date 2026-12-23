@@ -71,8 +71,8 @@ class TestSilence:
         for i in range(40):
             m.observe(obs("motion", i * 0.05, motion_payload(rng), seq=i))
         last_arrival = 39 * 0.05 + 0.05
-        assert m.assess(at(last_arrival + 0.5)).state is SensorState.HEALTHY
-        assert m.assess(at(last_arrival + 0.51)).state is SensorState.SILENT
+        assert m.assess(at(last_arrival + MOTION.silent_after_s)).state is SensorState.HEALTHY
+        assert m.assess(at(last_arrival + MOTION.silent_after_s + 0.01)).state is SensorState.SILENT
 
     def test_age_keeps_growing_while_silent(self) -> None:
         m = gps_monitor()

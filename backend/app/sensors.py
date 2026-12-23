@@ -179,8 +179,13 @@ MOTION = SensorSpec(
         FieldSpec("accel_y_ms2", "Accel Y", "m/s²", -160.0, 160.0, 0.001),
         FieldSpec("accel_z_ms2", "Accel Z", "m/s²", -160.0, 160.0, 0.001),
     ),
-    silent_after_s=0.5,
-    delayed_after_s=1.0,
+    # The limits are set by the shared link, not by the 20 Hz rate: readings
+    # travel in 100 ms batches, and under heavy host load (Docker builds next to
+    # the stack) we measured delivery stalls of up to 1.12 s with no sample lost.
+    # 0.5 s / 1.0 s limits turned those stalls into false alerts, so motion uses
+    # 1.5 s (30 periods) for silence and the same 2 s late limit as the others.
+    silent_after_s=1.5,
+    delayed_after_s=2.0,
     delay_clear_s=1.0,
     recovery_hold_s=1.0,
     # A MEMS IMU always shows sensor noise. Six axes repeating exactly for 20
