@@ -1,0 +1,80 @@
+# BoatWatch: `docker compose up` starts the database, API + console, and simulator.
+#
+# Console: http://localhost:8080 (published on 127.0.0.1 only by default).
+# Every setting below has a working default; override with environment
+# variables or a .env file. The defaults are DEMO values - change the
+# passwords and tokens for anything other than evaluation.
+
+name: boatwatch
+
+x-demo-secrets: &demo-secrets
+  BOATWATCH_INGEST_TOKEN: ${BOATWATCH_INGEST_TOKEN:-demo-ingest-token}
+  BOATWATCH_SIMULATOR_CONTROL_TOKEN: ${BOATWATCH_SIMULATOR_CONTROL_TOKEN:-demo-control-token}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: boatwatch
+      POSTGRES_USER: boatwatch
+      POSTGRES_PASSWORD: ${BOATWATCH_DB_PASSWORD:-boatwatch-demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Not published to the host: only the API can reach the database.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boatwatch -d boatwatch"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    image: boatwatch-api:1.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *demo-secrets
+      BOATWATCH_DATABASE_URL: postgresql+asyncpg://boatwatch:${BOATWATCH_DB_PASSWORD:-boatwatch-demo}@db:5432/boatwatch
+      BOATWATCH_SIMULATOR_URL: http://simulator:9000
+      BOATWATCH_DEMO_VIEWER_PASSWORD: ${BOATWATCH_DEMO_VIEWER_PASSWORD:-viewer-demo}
+      BOATWATCH_DEMO_OPERATOR_PASSWORD: ${BOATWATCH_DEMO_OPERATOR_PASSWORD:-operator-demo}
+      BOATWATCH_RETENTION_HOURS: ${BOATWATCH_RETENTION_HOURS:-24}
+    ports:
+      - "${BOATWATCH_BIND:-127.0.0.1}:${BOATWATCH_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+      target: runtime
+    image: boatwatch-simulator:1.0
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      BOATSIM_SEED: ${BOATSIM_SEED:-20261215}
+      BOATSIM_API_URL: http://api:8000
+      BOATSIM_INGEST_TOKEN: ${BOATWATCH_INGEST_TOKEN:-demo-ingest-token}
+      BOATSIM_CONTROL_TOKEN: ${BOATWATCH_SIMULATOR_CONTROL_TOKEN:-demo-control-token}
+    # Not published: the API is the only client of the control endpoint.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:

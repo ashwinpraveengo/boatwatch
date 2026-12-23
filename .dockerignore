@@ -1,0 +1,13 @@
+# Allowlist: only the source the images need is sent to the Docker build.
+*
+!backend/
+!frontend/
+!simulator/
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+frontend/dist
+frontend/test-results
+frontend/playwright-report

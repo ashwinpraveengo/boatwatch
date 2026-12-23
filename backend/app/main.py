@@ -40,11 +40,13 @@ CONTENT_SECURITY_POLICY = "; ".join(
 )
 
 
-class _QuietIngestFilter(logging.Filter):
-    """Drop access-log lines for the 10 ingest requests per second."""
+class _QuietAccessFilter(logging.Filter):
+    """Drop access-log lines for the 10 ingest requests per second and the
+    healthcheck, so the log shows what people and alerts actually did."""
 
     def filter(self, record: logging.LogRecord) -> bool:
-        return "/internal/ingest" not in record.getMessage()
+        message = record.getMessage()
+        return "/internal/ingest" not in message and "GET /health " not in message
 
 
 def create_app(settings: Settings | None = None, clock: Clock | None = None) -> FastAPI:
@@ -102,11 +104,12 @@ def create_app(settings: Settings | None = None, clock: Clock | None = None) -> 
         # Low priority: API routes above always win over static files.
         app.frontend("/", directory=static_dir, check_dir=False)
 
-    logging.getLogger("uvicorn.access").addFilter(_QuietIngestFilter())
+    logging.getLogger("uvicorn.access").addFilter(_QuietAccessFilter())
     return app
 
 
 def build() -> FastAPI:
     """Entry point for `uvicorn app.main:build --factory`."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # one simulator status poll per second
     return create_app()

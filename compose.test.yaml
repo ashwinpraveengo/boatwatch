@@ -1,0 +1,41 @@
+# Isolated test stack (separate project, throwaway in-memory database):
+#   docker compose -f compose.test.yaml run --rm backend-tests
+#   docker compose -f compose.test.yaml run --rm simulator-tests
+#   docker compose -f compose.test.yaml down
+# It never touches the demo database volume.
+
+name: boatwatch-test
+
+services:
+  test-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: boatwatch_test
+      POSTGRES_USER: boatwatch
+      POSTGRES_PASSWORD: test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boatwatch -d boatwatch_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  backend-tests:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    image: boatwatch-api-test:1.0
+    depends_on:
+      test-db:
+        condition: service_healthy
+    environment:
+      BOATWATCH_TEST_DATABASE_URL: postgresql+asyncpg://boatwatch:test@test-db:5432/boatwatch_test
+
+  simulator-tests:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+      target: test
+    image: boatwatch-simulator-test:1.0
