@@ -1,0 +1,43 @@
+normal run started at 2026-12-23T11:35:08.237786+00:00 for 600 s (no faults injected)
+      0 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+     62 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    124 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    186 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    249 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    311 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    373 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    435 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    497 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+    559 s  states={'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+{
+  "window": {
+    "start": "2026-12-23T11:35:08.237786+00:00",
+    "end": "2026-12-23T11:45:08.241187+00:00",
+    "duration_s": 600.0
+  },
+  "faults_injected_during_run": false,
+  "false_alerts_total": 0,
+  "false_alerts_by_type": {
+    "silent": 0,
+    "frozen": 0,
+    "delayed": 0
+  },
+  "false_alerts_by_sensor": {},
+  "readings_received": {
+    "gps": 600,
+    "battery": 600,
+    "motion": 12002
+  },
+  "readings_per_second": {
+    "gps": 1.0,
+    "battery": 1.0,
+    "motion": 20.0
+  },
+  "total_readings_per_second": 22.0,
+  "sampled_states": {
+    "gps:healthy": 58,
+    "battery:healthy": 58,
+    "motion:healthy": 58
+  }
+}
+raw results: ../measurements/normal-run-2026-12-23T113508.json

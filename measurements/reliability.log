@@ -1,0 +1,10 @@
+# Manual reliability checks on the demo stack (2026-12-23), via bwclient.py
+docker compose restart db
+  alerts raised: motion delayed ("4 Motion reading(s) arrived late, up to 1.2 s ... limit 1 s"),
+                 motion silent ("No Motion reading received for 0.6 s ...")
+  -> true alerts: ingestion really stopped for ~1 s while PostgreSQL restarted
+  simulator: failed_posts=1, backlog drained to 0, dropped_oldest=0 (no readings lost)
+  system returned to all-healthy, no open alerts, without intervention
+docker compose restart simulator
+  new session_id: yes (seq restarted at 0, no identity collisions)
+  alerts raised: motion silent (resolved after restart)

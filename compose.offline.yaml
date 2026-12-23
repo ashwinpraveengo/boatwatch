@@ -1,0 +1,8 @@
+# Overlay for the offline check (scripts/offline_check.sh):
+#   docker compose -p boatwatch-offline -f compose.yaml -f compose.offline.yaml up -d
+# Puts every service on an *internal* Docker network, which has no route to
+# the outside world. Containers can reach each other but nothing else, which
+# is what a field station with no internet looks like to the software.
+networks:
+  default:
+    internal: true

@@ -34,4 +34,4 @@ COPY backend/requirements-dev.txt backend/pyproject.toml ./
 RUN pip install -r requirements-dev.txt
 COPY backend/tests ./tests
 USER boatwatch
-CMD ["pytest", "-q"]
+CMD ["pytest", "-q", "-p", "no:cacheprovider"]

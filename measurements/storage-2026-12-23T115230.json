@@ -1,0 +1,42 @@
+{
+  "measured_at": "2026-12-23T11:52:30.875405+00:00",
+  "rows": 23298,
+  "heap_bytes": 6168576,
+  "index_bytes": 3489792,
+  "toast_bytes": 8192,
+  "total_bytes": 9699328,
+  "bytes_per_row": {
+    "heap": 264.8,
+    "indexes": 149.8,
+    "total": 416.3
+  },
+  "indexes": {
+    "sensor_readings_pkey": {
+      "bytes": 540672,
+      "per_row": 23.2
+    },
+    "uq_reading_identity": {
+      "bytes": 1245184,
+      "per_row": 53.4
+    },
+    "ix_readings_sensor_recorded": {
+      "bytes": 1703936,
+      "per_row": 73.1
+    }
+  },
+  "per_sensor": {
+    "battery": {
+      "rows": 1049,
+      "avg_payload_bytes": 114
+    },
+    "gps": {
+      "rows": 1049,
+      "avg_payload_bytes": 136
+    },
+    "motion": {
+      "rows": 21204,
+      "avg_payload_bytes": 178
+    }
+  },
+  "database_bytes": 18037783
+}

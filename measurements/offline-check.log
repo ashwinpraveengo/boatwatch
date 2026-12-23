@@ -1,0 +1,18 @@
+# ./scripts/offline_check.sh  (2026-12-23, i5-1340P laptop, Docker 29.9.3)
+# Stack started with --pull never --no-build on an internal Docker network.
+network internal: true
+PASS  no DNS resolution of example.com  - gaierror
+PASS  no TCP route to 1.1.1.1:443  - OSError
+PASS  operator login
+PASS  viewer login
+PASS  all sensors live  - {'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+PASS  silent gps detected  - 2.6 s, state=silent
+PASS  silent gps recovered
+PASS  frozen motion detected  - 1.3 s, state=frozen
+PASS  frozen motion recovered
+PASS  link drop: all silent  - {'gps': 'silent', 'battery': 'silent', 'motion': 'silent'}
+PASS  burst of old readings detected (delayed)
+PASS  recovered to all live  - {'gps': 'healthy', 'battery': 'healthy', 'motion': 'healthy'}
+PASS  viewer acknowledge refused with 403  - Operators only: your role 'viewer' is not allowed to acknowledge alerts. This attempt was logged.
+PASS  operator acknowledge accepted
+OFFLINE CHECK: ALL PASSED

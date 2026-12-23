@@ -20,4 +20,4 @@ COPY simulator/requirements-dev.txt simulator/pyproject.toml ./
 RUN pip install -r requirements-dev.txt
 COPY simulator/tests ./tests
 USER boatsim
-CMD ["pytest", "-q"]
+CMD ["pytest", "-q", "-p", "no:cacheprovider"]
