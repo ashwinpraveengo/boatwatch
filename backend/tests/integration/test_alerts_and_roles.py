@@ -76,7 +76,7 @@ class TestLifecycle:
         first = (await alerts(api))["open"][0]
         assert first["fault_type"] == "silent" and first["sensor_id"] == "motion"
         assert first["fault_active"] and not first["acknowledged"]
-        assert "No Motion reading received" in first["message"]
+        assert "No new Motion reading received" in first["message"]
 
         for _ in range(20):  # the fault continues: still exactly one alert
             api.clock.advance(0.5)

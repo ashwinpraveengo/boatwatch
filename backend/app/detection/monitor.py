@@ -7,9 +7,11 @@ readings, so it can run for months without leaking memory.
 Two clocks are involved and they are never mixed up:
   * recorded_at - when the sensor measured the value. Used for "how old is
     this value?" (age) and for freeze detection.
-  * received_at - when the API accepted it. Used for "is anything still
-    arriving?" (silence), because only the server clock can tell how long it
-    has been waiting.
+  * received_at - when the API accepted it. Used for "is the sensor still
+    delivering new values?" (silence), because only the server clock can tell
+    how long it has been waiting. Silence counts only arrivals that advanced
+    the live value: a backlog of old readings proves the link works, not that
+    the sensor is alive now.
 Their difference, received_at - recorded_at, is the transport delay, used to
 recognise old readings that arrive late (e.g. a backlog after a link drop).
 """
@@ -48,7 +50,10 @@ class SensorMonitor:
         self.started_at = started_at
         self.startup_grace_s = startup_grace_s
         self.latest: Observation | None = None
-        self.last_received_at: datetime | None = None
+        self.last_received_at: datetime | None = None  # any stored reading (shown as "last arrival")
+        # Arrival time of the newest value (the last reading that became `latest`).
+        # Silence is measured from here, so old readings cannot keep a dead sensor alive.
+        self.last_advanced_at: datetime | None = None
         self.last_on_time_at: datetime | None = None
         self.counters = Counters()
         # Incremented whenever a reading lands in the past (behind `latest`),
@@ -66,6 +71,7 @@ class SensorMonitor:
         """
         self.latest = latest
         self.last_received_at = latest.received_at
+        self.last_advanced_at = latest.received_at
 
     def observe(self, obs: Observation) -> bool:
         """Feed one newly stored (non-duplicate) reading.
@@ -88,6 +94,8 @@ class SensorMonitor:
 
         if self.latest is None or obs.order_key() >= self.latest.order_key():
             self.latest = obs
+            if self.last_advanced_at is None or obs.received_at > self.last_advanced_at:
+                self.last_advanced_at = obs.received_at
             self._freeze.observe(obs.recorded_at, obs.payload)
             return True
         self.counters.out_of_order += 1
@@ -111,7 +119,7 @@ class SensorMonitor:
 
     def check_silent(self, now: datetime) -> Check:
         spec = self.spec
-        if self.last_received_at is None:
+        if self.last_advanced_at is None:
             if self._in_grace(now):
                 return Check(Condition.UNKNOWN, "waiting for the first reading")
             waited = (now - self.started_at).total_seconds()
@@ -120,16 +128,18 @@ class SensorMonitor:
                 f"No {spec.name} reading received since the console started {waited:.0f} s ago.",
                 {"since_last_arrival_s": None, "limit_s": spec.silent_after_s},
             )
-        if self._in_grace(now) and self.last_received_at < self.started_at:
+        if self._in_grace(now) and self.last_advanced_at < self.started_at:
             # Restored from before a restart: give the stream time to resume.
             return Check(Condition.UNKNOWN, "console restarted; waiting for the stream to resume")
-        since = (now - self.last_received_at).total_seconds()
-        details = {"since_last_arrival_s": round(since, 3), "limit_s": spec.silent_after_s}
+        since = (now - self.last_advanced_at).total_seconds()
+        details = {"since_new_value_s": round(since, 3), "limit_s": spec.silent_after_s}
         if since > spec.silent_after_s:
+            only_old = self.last_received_at is not None and self.last_received_at > self.last_advanced_at
             return Check(
                 Condition.ACTIVE,
-                f"No {spec.name} reading received for {since:.1f} s (expected every "
-                f"{spec.period_s:g} s; silent after {spec.silent_after_s:g} s).",
+                f"No new {spec.name} reading received for {since:.1f} s (expected every "
+                f"{spec.period_s:g} s; silent after {spec.silent_after_s:g} s)."
+                + (" Only old readings are arriving." if only_old else ""),
                 details,
             )
         return Check(Condition.CLEAR, None, details)

@@ -88,6 +88,22 @@ class TestSilence:
         feed_gps(m, 10, 11)
         assert m.assess(at(10.5)).state is SensorState.HEALTHY
 
+    def test_old_readings_do_not_end_silence(self) -> None:
+        """Regression: a backlog of readings older than the live value used to
+        clear SILENT (and resolve its alert) although the sensor was still dead."""
+        m = gps_monitor()
+        feed_gps(m, 0, 20)  # live until t=19, then nothing new
+        assert m.assess(at(25)).state is SensorState.SILENT
+        # Old readings (recorded t=0..9, already superseded) keep arriving at t=25..34.
+        for k in range(10):
+            m.observe(obs("gps", k, gps_payload(k), received_s=25 + k, seq=100 + k))
+            silent = m.assess(at(25.5 + k)).checks[FaultType.SILENT]
+            assert silent.condition is Condition.ACTIVE
+        assert "Only old readings are arriving" in (silent.reason or "")
+        # A genuinely new value ends the silence.
+        m.observe(obs("gps", 35, gps_payload(35), received_s=35.05, seq=35))
+        assert m.assess(at(35.5)).checks[FaultType.SILENT].condition is Condition.CLEAR
+
 
 class TestDelay:
     def test_old_reading_arriving_now_is_delayed_not_live(self) -> None:
